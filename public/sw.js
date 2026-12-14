@@ -1,5 +1,5 @@
 /* JotDee service worker: offline app shell. Never touches Supabase/API traffic. */
-const VERSION = "jotdee-v1";
+const VERSION = "jotdee-v2";
 const SHELL = ["/", "/manifest.webmanifest", "/favicon.ico", "/icons/icon-192.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
@@ -17,6 +17,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Supabase and other origins: network only
+  if (url.pathname.startsWith("/ocr/")) return; // slip-reader engine: left to the browser HTTP cache (files are not hashed)
 
   // Page navigations: network first so new deployments show up, cached shell when offline.
   if (req.mode === "navigate") {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ArrowDownLeft, ArrowUpRight, Download, Pencil, Search, Trash2, X } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Download, Pencil, ScanLine, Search, Trash2, X } from "lucide-react";
 import { CategoryIcon, Empty } from "./ui";
 import { usePrefs } from "../lib/prefs";
 import { fmtDate, monthKey, money, today } from "../lib/format";
@@ -51,6 +51,7 @@ export function TransactionForm(p: {
   busy: boolean;
   onClose: () => void;
   onSubmit: (draft: TransactionDraft) => Promise<string | null>;
+  onSlip?: () => void;
 }) {
   const { t } = usePrefs();
   const e = p.editing;
@@ -84,6 +85,11 @@ export function TransactionForm(p: {
           <div><span className="eyebrow">{e ? t("แก้ไขรายการ", "Edit transaction") : t("รายการใหม่", "New transaction")}</span><h2>{e ? t("แก้ไขรายการ", "Edit transaction") : t("บันทึกรายการ", "Add transaction")}</h2></div>
           <button type="button" className="icon-btn" onClick={p.onClose} aria-label={t("ปิด", "Close")}><X size={20} /></button>
         </div>
+        {p.onSlip && (
+          <button type="button" className="slip-link" onClick={p.onSlip}>
+            <ScanLine size={18} /><span><b>{t("มีสลิปโอนเงิน?", "Have a transfer slip?")}</b><small>{t("นำเข้าจากรูปสลิป ระบบอ่านยอดและชื่อให้", "Import it from a photo and we'll read the details")}</small></span>
+          </button>
+        )}
         <div className="type-switch">
           <button type="button" className={kind === "expense" ? "expense-on" : ""} onClick={() => setKind("expense")}><ArrowUpRight size={17} />{t("รายจ่าย", "Expense")}</button>
           <button type="button" className={kind === "income" ? "income-on" : ""} onClick={() => setKind("income")}><ArrowDownLeft size={17} />{t("รายรับ", "Income")}</button>

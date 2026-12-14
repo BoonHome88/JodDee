@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import {
-  Activity, CalendarDays, ChartNoAxesCombined, Home, LogOut, Menu, Plus, Settings as SettingsIcon, ShieldCheck, Users, WifiOff, X,
+  Activity, CalendarDays, ChartNoAxesCombined, Home, LogOut, Menu, Plus, ScanLine, Settings as SettingsIcon, ShieldCheck, Users, WifiOff, X,
 } from "lucide-react";
 import { isConfigured, supabase } from "./lib/supabase";
 import { usePrefs } from "./lib/prefs";
@@ -16,6 +16,7 @@ import { Overview, Reports } from "./components/Overview";
 import { HistoryPanel, TransactionForm } from "./components/Transactions";
 import { Family } from "./components/Family";
 import { Settings, type InstallPrompt } from "./components/Settings";
+import { SlipImport } from "./components/SlipImport";
 
 type Page = "overview" | "history" | "reports" | "family" | "settings";
 
@@ -36,6 +37,7 @@ export default function App() {
   const [notice, setNotice] = useState("");
   const [pendingInvite, setPendingInvite] = useState(() => captureInviteFromUrl());
   const [formOpen, setFormOpen] = useState(false);
+  const [slipOpen, setSlipOpen] = useState(false);
   const [editing, setEditing] = useState<Transaction | null>(null);
   const [formType, setFormType] = useState<TransactionType>("expense");
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -143,10 +145,11 @@ export default function App() {
   useEffect(() => {
     if (!household) return;
     const u = new URL(window.location.href);
-    if (u.searchParams.get("action") === "add") {
+    const action = u.searchParams.get("action");
+    if (action === "add" || action === "slip") {
       u.searchParams.delete("action");
       window.history.replaceState({}, "", u.pathname + u.search + u.hash);
-      openForm("expense");
+      if (action === "slip") setSlipOpen(true); else openForm("expense");
     }
   }, [household?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -192,6 +195,19 @@ export default function App() {
     setBusy(false);
     if (res.error) return res.error.message;
     setFormOpen(false); await loadWorkspace();
+    return null;
+  }
+
+  async function saveSlips(drafts: TransactionDraft[]): Promise<string | null> {
+    if (!supabase || !household || !user) return null;
+    setBusy(true);
+    const { error: e } = await supabase.from("ff_transactions").insert(
+      drafts.map((d) => ({ household_id: household.id, created_by: user.id, updated_by: user.id, ...d })));
+    setBusy(false);
+    if (e) return e.message;
+    setSlipOpen(false);
+    await loadWorkspace();
+    setNotice(t(`นำเข้า ${drafts.length} รายการจากสลิปแล้ว`, `Imported ${drafts.length} transactions from slips`));
     return null;
   }
 
@@ -270,6 +286,7 @@ export default function App() {
           <div className="topbar-title"><span className="eyebrow">{household.name}</span><h1>{tab(page).label}</h1></div>
           <div className="top-actions">
             <span className="today-label"><CalendarDays size={16} />{longToday(language)}</span>
+            <button className="soft-btn slip-btn" onClick={() => setSlipOpen(true)} aria-label={t("นำเข้าสลิป", "Import slips")}><ScanLine size={18} /><span>{t("นำเข้าสลิป", "Import slips")}</span></button>
             <button className="primary-btn add-btn" onClick={() => openForm("expense")}><Plus size={18} /><span>{t("เพิ่มรายการ", "Add")}</span></button>
           </div>
         </header>
@@ -297,7 +314,9 @@ export default function App() {
       </nav>
 
       {notice && <div className="toast" role="status">{notice}</div>}
-      {formOpen && <TransactionForm key={editing?.id || "new"} editing={editing} initialType={formType} categories={categories} busy={busy} onClose={() => setFormOpen(false)} onSubmit={saveTransaction} />}
+      {formOpen && <TransactionForm key={editing?.id || "new"} editing={editing} initialType={formType} categories={categories} busy={busy} onClose={() => setFormOpen(false)} onSubmit={saveTransaction}
+        onSlip={editing ? undefined : () => { setFormOpen(false); setSlipOpen(true); }} />}
+      {slipOpen && <SlipImport categories={categories} existing={transactions} busy={busy} onClose={() => setSlipOpen(false)} onSave={saveSlips} />}
     </div>
   );
 }
