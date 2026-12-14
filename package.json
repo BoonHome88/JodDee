@@ -4,37 +4,26 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/copy-ocr-assets.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/copy-ocr-assets.mjs",
     "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "typecheck": "tsc -b",
-    "test": "vitest run"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@fontsource/mitr": "^5.3.1",
     "@supabase/supabase-js": "^2.57.0",
-    "@tesseract.js-data/eng": "^1.0.0",
-    "@tesseract.js-data/tha": "^1.0.0",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "recharts": "^2.15.0",
-    "tesseract.js": "7.0.0"
+    "recharts": "^2.15.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "~5.7.2",
-    "vite": "^6.0.7",
-    "vitest": "^2.1.9"
+    "vite": "^6.0.7"
   },
   "allowScripts": {
     "esbuild@0.25.12": true
-  },
-  "engines": {
-    "node": ">=20"
   }
 }

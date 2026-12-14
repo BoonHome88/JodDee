@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="จดดี (JotDee) - บัญชีรายรับรายจ่ายสำหรับครอบครัว" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+
+    <!-- iPhone / iPad home-screen app -->
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="จดดี" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="จดดี | JotDee" />
+    <meta property="og:description" content="บัญชีรายรับรายจ่ายสำหรับครอบครัว" />
+    <meta property="og:image" content="/icons/og-image.png" />
+    <title>จดดี | JotDee - บัญชีรายรับรายจ่ายสำหรับครอบครัว</title>
+    <script>
+      // Apply the saved theme before first paint (no white flash in dark mode).
+      try {
+        if (localStorage.getItem("ff-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#171717");
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/assets/index-CJAk7kO4.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-_unIjSyx.js">
+    <link rel="modulepreload" crossorigin href="/assets/supabase-BqRz6sSZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/charts-B12WOe5l.js">
+    <link rel="stylesheet" crossorigin href="/assets/vendor-BvJiUWZ6.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-DTxYSOqp.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

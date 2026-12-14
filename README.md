@@ -35,44 +35,12 @@ npm run preview          # ทดลองรันโปรดักชัน
 - ผู้ดูแล: สร้าง/ยกเลิกคำเชิญ, นำ "สมาชิก" ออก · สมาชิก: ออกจากครอบครัวเองได้
 - 1 บัญชีอยู่ได้ 1 ครอบครัว · ประวัติรายการยังอยู่ครบเมื่อมีคนออก
 
-## นำเข้าสลิปโอนเงิน
-
-ปุ่ม **นำเข้าสลิป** (หน้าบนขวา / ในฟอร์มเพิ่มรายการ / เมนูลัดของ PWA) เลือกรูปสลิปได้ครั้งละสูงสุด 20 รูป
-
-- อ่านด้วย OCR ภาษาไทย+อังกฤษ **บนเครื่องผู้ใช้** (tesseract.js) รูปไม่ถูกอัปโหลดหรือเก็บ ไม่ต้องมี API key
-- ดึง ยอดเงิน · วันที่ (รองรับ พ.ศ./ค.ศ.) · ผู้รับ · บันทึกช่วยจำ แล้วเดาหมวดหมู่จากคีย์เวิร์ด (ไฟฟ้า, น้ำมัน, อาหาร ฯลฯ)
-- ถ้าอ่านได้แค่ยอดเงิน → ช่อง "ชื่อรายการ" ว่างให้คุณพิมพ์เอง · ถ้าอ่านไม่ได้เลย → กรอกยอดและชื่อเอง
-- ทุกรายการต้องผ่านการตรวจ/แก้ก่อนกด "บันทึก" และเตือนเมื่อยอด+วันที่ซ้ำกับรายการเดิม
-- แคปหน้าจอจากแอปธนาคารอ่านแม่นที่สุด รูปถ่ายสลิปกระดาษหรือเอียง/เบลอจะแม่นน้อยลง
-- ไฟล์ตัวอ่าน (~13 MB) ถูกคัดลอกจาก `node_modules` ไป `public/ocr` อัตโนมัติตอน `npm run dev` / `npm run build` (ไม่ต้อง commit) และโหลดเมื่อเปิดหน้านำเข้าเท่านั้น
-- ปรับกฎอ่านสลิป: `src/lib/slip/parse.ts` · กฎเดาหมวดหมู่: `src/lib/slip/categorize.ts` · ทดสอบ: `npm test`
-
 ## PWA / iPhone
 
 - `public/manifest.webmanifest`, `public/sw.js` (ออฟไลน์เฉพาะตัวแอป ไม่แคชข้อมูล Supabase)
 - iPhone: เปิดใน Safari → แชร์ → "เพิ่มลงในหน้าจอโฮม" (หน้า ตั้งค่า มีคำแนะนำในแอป)
 - รองรับ safe-area (Dynamic Island / home indicator), ช่องกรอก 16px กัน Safari ซูม
 - ต้องเสิร์ฟผ่าน **HTTPS** และให้ทุกพาธตอบ `index.html` (SPA fallback) บน host ที่ใช้
-
-## Deploy บน Vercel
-
-1. อัปโหลดโปรเจคขึ้น GitHub (ไฟล์ `.gitignore` ตั้งไว้แล้ว ไม่อัปโหลด `.env`) แล้วที่ Vercel เลือก **Add New → Project → Import**
-2. Vercel ตรวจเจอ Vite อัตโนมัติ (ค่าอยู่ใน `vercel.json` แล้ว: `npm ci`, `npm run build`, output `dist`)
-3. ที่ **Settings → Environment Variables** เพิ่มสองค่านี้ให้ครบ Production / Preview / Development
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_PUBLISHABLE_KEY`
-   แล้วกด **Deploy** (ค่า `VITE_` ถูกฝังตอนบิลด์ ถ้าแก้ภายหลังต้อง Redeploy)
-4. **Supabase → Authentication → URL Configuration**
-   - Site URL = โดเมน Vercel ของคุณ เช่น `https://jotdee.vercel.app`
-   - Redirect URLs เพิ่ม `https://jotdee.vercel.app/**` (และโดเมนจริงถ้ามี) ไม่เช่นนั้นลิงก์ยืนยันอีเมลจะชี้ผิดที่
-5. รัน `supabase/002_family_invites.sql` ถ้ายังไม่เคยรัน
-6. ทดสอบ: เปิดลิงก์เชิญ `https://โดเมน/?invite=รหัส` และ "เพิ่มลงในหน้าจอโฮม" บน iPhone
-
-ใช้ Vercel CLI แทนได้: `npx vercel` (ทดลอง) และ `npx vercel --prod`
-
-`vercel.json` ตั้งไว้ให้: SPA fallback (เปิดลิงก์ลึก/รีเฟรชได้), แคชไฟล์ `assets/` ถาวร, `sw.js` และ `manifest` ไม่แคช (อัปเดตแอปได้ทันที), security headers พื้นฐาน
-
-เช็กก่อน Deploy: `npm run typecheck && npm run build`
 
 ## โลโก้และไอคอน
 
