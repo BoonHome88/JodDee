@@ -42,26 +42,6 @@ npm run preview          # ทดลองรันโปรดักชัน
 - รองรับ safe-area (Dynamic Island / home indicator), ช่องกรอก 16px กัน Safari ซูม
 - ต้องเสิร์ฟผ่าน **HTTPS** และให้ทุกพาธตอบ `index.html` (SPA fallback) บน host ที่ใช้
 
-## Deploy บน Vercel
-
-1. อัปโหลดโปรเจคขึ้น GitHub (ไฟล์ `.gitignore` ตั้งไว้แล้ว ไม่อัปโหลด `.env`) แล้วที่ Vercel เลือก **Add New → Project → Import**
-2. Vercel ตรวจเจอ Vite อัตโนมัติ (ค่าอยู่ใน `vercel.json` แล้ว: `npm ci`, `npm run build`, output `dist`)
-3. ที่ **Settings → Environment Variables** เพิ่มสองค่านี้ให้ครบ Production / Preview / Development
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_PUBLISHABLE_KEY`
-   แล้วกด **Deploy** (ค่า `VITE_` ถูกฝังตอนบิลด์ ถ้าแก้ภายหลังต้อง Redeploy)
-4. **Supabase → Authentication → URL Configuration**
-   - Site URL = โดเมน Vercel ของคุณ เช่น `https://jotdee.vercel.app`
-   - Redirect URLs เพิ่ม `https://jotdee.vercel.app/**` (และโดเมนจริงถ้ามี) ไม่เช่นนั้นลิงก์ยืนยันอีเมลจะชี้ผิดที่
-5. รัน `supabase/002_family_invites.sql` ถ้ายังไม่เคยรัน
-6. ทดสอบ: เปิดลิงก์เชิญ `https://โดเมน/?invite=รหัส` และ "เพิ่มลงในหน้าจอโฮม" บน iPhone
-
-ใช้ Vercel CLI แทนได้: `npx vercel` (ทดลอง) และ `npx vercel --prod`
-
-`vercel.json` ตั้งไว้ให้: SPA fallback (เปิดลิงก์ลึก/รีเฟรชได้), แคชไฟล์ `assets/` ถาวร, `sw.js` และ `manifest` ไม่แคช (อัปเดตแอปได้ทันที), security headers พื้นฐาน
-
-เช็กก่อน Deploy: `npm run typecheck && npm run build`
-
 ## โลโก้และไอคอน
 
 - โลโก้ต้นฉบับ: `brand/logo-original.png` · ใช้ในแอป: `src/assets/logo.webp`, `src/assets/emblem.webp`
